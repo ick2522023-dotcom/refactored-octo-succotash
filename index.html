@@ -1,0 +1,1675 @@
+00 relative flex items-center justify-center p-6 overflow-hidden">
+                        <svg class="w-28 h-28 text-amber-700/85 drop-shadow-sm" viewBox="0 0 100 <!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>市川グルメガイド - ICHIKAWA GOURMET | 梨と江戸川の恵み・名店案内</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans JP & Zen Maru Gothic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF8F5',
+                        pear: {
+                            light: '#FDE68A',
+                            DEFAULT: '#D98A2B',
+                            dark: '#B46914',
+                        },
+                        charcoal: {
+                            light: '#475569',
+                            DEFAULT: '#2C3E50',
+                            dark: '#1E293B',
+                        },
+                        edogawa: '#3B7A8C',
+                        matcha: '#5B7A5E'
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        maru: ['"Zen Maru Gothic"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #2C3E50;
+            scroll-behavior: smooth;
+        }
+        /* カスタムスクロールバー */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D98A2B;
+        }
+        /* 横スクロールタブのスクロールバー非表示 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* カードのホバーアニメーション */
+        .gourmet-card {
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+        }
+        .gourmet-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(44, 62, 80, 0.14);
+        }
+        /* ハートアニメーション */
+        @keyframes heartPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.35); }
+            100% { transform: scale(1); }
+        }
+        .heart-pop {
+            animation: heartPop 0.35s ease;
+        }
+        /* 和紙風の微細な背景パターン */
+        .washi-pattern {
+            background-image: radial-gradient(#D98A2B 0.75px, transparent 0.75px), radial-gradient(#2C3E50 0.75px, #FAF8F5 0.75px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+            background-opacity: 0.05;
+        }
+        /* 埋め込みモード時のスタイル制御 */
+        body.is-embedded .hide-on-embed {
+            display: none !important;
+        }
+        body.is-embedded .show-on-embed {
+            display: inline-flex !important;
+        }
+        body.is-embedded main#gourmet-list {
+            padding-top: 1.5rem;
+            padding-bottom: 2rem;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-pear selection:text-white">
+
+    <!-- ヘッダーナビゲーション -->
+    <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- ロゴ -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pear to-amber-600 flex items-center justify-center text-white shadow-md group-hover:rotate-6 transition-transform">
+                    <!-- 市川の梨モチーフSVG -->
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 3c0 2-1.5 3-1.5 3" stroke-linecap="round"/>
+                        <path d="M12 3c2 0 4 1 4 3-2 0-4-1-4-3z" fill="currentColor"/>
+                        <path d="M12 6c-3.5 0-6.5 3.5-6.5 8 0 4 3 7 6.5 7s6.5-3 6.5-7c0-4.5-3-8-6.5-8z" fill="currentColor" fill-opacity="0.25"/>
+                        <circle cx="9.5" cy="14" r="0.8" fill="currentColor"/>
+                        <circle cx="14.5" cy="15" r="0.8" fill="currentColor"/>
+                        <circle cx="12" cy="17.5" r="0.8" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-maru font-bold text-lg sm:text-xl tracking-tight text-charcoal block leading-none">市川グルメガイド</span>
+                    <span class="text-[10px] font-bold tracking-widest text-pear uppercase">ICHIKAWA GOURMET</span>
+                </div>
+            </a>
+
+            <!-- ナビリンク＆お気に入りボタン＆埋め込みボタン -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <nav class="hide-on-embed hidden md:flex items-center gap-5 text-sm font-medium text-charcoal-light mr-1">
+                    <a href="#gourmet-list" class="hover:text-pear transition-colors">名店を探す</a>
+                    <a href="#specialty-section" class="hover:text-pear transition-colors">市川の特産品</a>
+                    <a href="#area-guide" class="hover:text-pear transition-colors">エリア案内</a>
+                </nav>
+
+                <!-- サイトに貼る（埋め込み）ボタン -->
+                <button onclick="openEmbedModal()" title="このガイドを他のサイトに貼り付ける" class="hide-on-embed flex items-center gap-1.5 px-3 py-2 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200/90 text-pear-dark shadow-2xs transition-all text-xs sm:text-sm font-bold">
+                    <i class="fa-solid fa-code"></i>
+                    <span class="hidden sm:inline">サイトに貼る</span>
+                </button>
+
+                <!-- 埋め込みモード時のみ表示：元サイトで開くリンク -->
+                <a id="open-full-site-link" href="#" target="_blank" rel="noopener noreferrer" class="show-on-embed hidden items-center gap-1.5 px-3 py-2 rounded-full bg-stone-100 hover:bg-stone-200 text-charcoal text-xs font-bold transition-colors">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-pear"></i>
+                    <span>元サイトで開く</span>
+                </a>
+
+                <button id="open-wishlist-btn" onclick="toggleWishlistDrawer(true)" class="relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-stone-200 hover:border-pear text-charcoal shadow-sm hover:shadow transition-all text-sm font-bold">
+                    <i class="fa-solid fa-heart text-rose-500"></i>
+                    <span class="hidden sm:inline">行きたいリスト</span>
+                    <span id="wishlist-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold text-white bg-pear rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ヒーローセクション（埋め込みモード時は非表示） -->
+    <section class="hide-on-embed relative overflow-hidden bg-gradient-to-b from-amber-50/90 via-ivory to-ivory pt-10 pb-14 sm:pt-16 sm:pb-20 border-b border-stone-200/60">
+        <!-- 装飾用背景SVG -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-pear/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute top-32 -left-24 w-72 h-72 rounded-full bg-edogawa/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-amber-200/80 shadow-sm text-xs sm:text-sm font-bold text-pear-dark mb-5">
+                    <i class="fa-solid fa-utensils"></i>
+                    <span>千葉県市川市・地元民と食通が愛する美食案内</span>
+                </div>
+                
+                <h1 class="font-maru font-black text-3xl sm:text-5xl lg:text-[3.25rem] text-charcoal tracking-tight leading-tight mb-5">
+                    香り高い<span class="text-pear underline decoration-amber-300/70 decoration-4 underline-offset-4">市川の梨</span>から、<br class="hidden sm:inline">
+                    行列の<span class="text-edogawa">名店ラーメン</span>・老舗料亭まで。
+                </h1>
+                
+                <p class="text-sm sm:text-base text-charcoal-light leading-relaxed mb-8 max-w-2xl mx-auto">
+                    江戸川の豊かな水辺と緑の文化が息づく街、市川市。全国屈指のラーメン激戦区である本八幡・市川駅周辺から、明治創業の老舗料亭、道の駅の名店イタリアンまで、今すぐ食べに行きたい厳選グルメをご紹介します。
+                </p>
+
+                <!-- クイック検索バー -->
+                <div class="max-w-xl mx-auto">
+                    <div class="relative flex items-center bg-white rounded-2xl shadow-md border border-stone-200 focus-within:border-pear focus-within:ring-2 focus-within:ring-pear/20 transition-all p-1.5">
+                        <i class="fa-solid fa-magnifying-glass text-stone-400 pl-3.5 pr-2.5"></i>
+                        <input type="text" id="hero-search-input" placeholder="店名、メニュー、キーワード（例：味噌ラーメン、梨、ハンバーグ）" 
+                               class="w-full py-2.5 text-sm sm:text-base text-charcoal bg-transparent focus:outline-none placeholder:text-stone-400">
+                        <button onclick="scrollToSearch()" class="shrink-0 px-5 py-2.5 rounded-xl bg-charcoal hover:bg-charcoal-dark text-white text-sm font-bold transition-colors">
+                            検索
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 特徴タグ -->
+                <div class="flex flex-wrap items-center justify-center gap-2 mt-6 text-xs text-charcoal-light">
+                    <span class="font-bold text-charcoal">人気のキーワード:</span>
+                    <button onclick="quickKeyword('ラーメン')" class="px-3 py-1 rounded-full bg-white hover:bg-amber-50 border border-stone-200 transition-colors">#ラーメン激戦区</button>
+                    <button onclick="quickKeyword('梨')" class="px-3 py-1 rounded-full bg-white hover:bg-amber-50 border border-stone-200 transition-colors">#市川の梨スイーツ</button>
+                    <button onclick="quickKeyword('和牛')" class="px-3 py-1 rounded-full bg-white hover:bg-amber-50 border border-stone-200 transition-colors">#厳選和牛・洋食</button>
+                    <button onclick="quickKeyword('個室')" class="px-3 py-1 rounded-full bg-white hover:bg-amber-50 border border-stone-200 transition-colors">#老舗・隠れ家</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- メインコンテンツ：エリア＆ジャンルフィルター＆グルメ一覧 -->
+    <main id="gourmet-list" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- フィルターコントロールパネル -->
+        <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-stone-200/80 mb-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-stone-100">
+                <div>
+                    <h2 class="font-maru font-bold text-xl sm:text-2xl text-charcoal flex items-center gap-2">
+                        <span class="w-2 h-6 rounded-full bg-pear inline-block"></span>
+                        市川市のおすすめグルメスポット
+                    </h2>
+                    <p class="text-xs sm:text-sm text-charcoal-light mt-1">エリアやジャンルを組み合わせて、お気に入りのお店を見つけましょう</p>
+                </div>
+                
+                <!-- 検索入力（リスト連動） -->
+                <div class="relative w-full lg:w-80">
+                    <i class="fa-solid fa-search text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-sm"></i>
+                    <input type="text" id="filter-search-input" placeholder="キーワードで絞り込み..." 
+                           class="w-full pl-9 pr-9 py-2.5 rounded-xl bg-ivory border border-stone-200 text-sm focus:outline-none focus:border-pear focus:bg-white transition-all">
+                    <button id="clear-search-btn" onclick="clearSearchInput()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-charcoal">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- エリア別タブ -->
+            <div class="mt-5">
+                <span class="text-xs font-bold text-stone-400 uppercase tracking-wider block mb-2.5">
+                    <i class="fa-solid fa-location-dot text-pear mr-1"></i>エリアから選ぶ
+                </span>
+                <div id="area-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <!-- JSで動的生成 -->
+                </div>
+            </div>
+
+            <!-- ジャンル別フィルター -->
+            <div class="mt-4">
+                <span class="text-xs font-bold text-stone-400 uppercase tracking-wider block mb-2.5">
+                    <i class="fa-solid fa-bowl-food text-edogawa mr-1"></i>ジャンルから選ぶ
+                </span>
+                <div id="genre-filters" class="flex flex-wrap items-center gap-2">
+                    <!-- JSで動的生成 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 検索結果ステータス＆ソート -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 px-1">
+            <p class="text-sm font-medium text-charcoal">
+                該当スポット: <span id="result-count" class="font-maru font-bold text-xl text-pear mx-1">0</span>件
+                <span id="active-filter-summary" class="text-xs text-charcoal-light ml-2"></span>
+            </p>
+            <button onclick="resetAllFilters()" id="reset-filters-btn" class="hidden text-xs font-bold text-pear hover:text-pear-dark flex items-center gap-1 bg-amber-50 px-3 py-1.5 rounded-lg border border-amber-200 transition-colors">
+                <i class="fa-solid fa-rotate-left"></i>条件をリセット
+            </button>
+        </div>
+
+        <!-- グルメカードグリッド -->
+        <div id="gourmet-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+            <!-- JSで動的生成 -->
+        </div>
+
+        <!-- 該当なし表示 -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-stone-200/80 my-4">
+            <div class="w-16 h-16 rounded-full bg-amber-50 text-pear flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+            <h3 class="font-maru font-bold text-lg text-charcoal mb-2">条件に一致するお店が見つかりませんでした</h3>
+            <p class="text-sm text-charcoal-light mb-6">別のキーワードやエリア・ジャンルをお試しください。</p>
+            <button onclick="resetAllFilters()" class="px-6 py-2.5 rounded-xl bg-pear hover:bg-pear-dark text-white text-sm font-bold shadow-sm transition-colors">
+                すべてのグルメを表示する
+            </button>
+        </div>
+    </main>
+
+    <!-- 市川の特産品・ご当地グルメ特集セクション -->
+    <section id="specialty-section" class="hide-on-embed bg-gradient-to-b from-amber-50/60 to-stone-100/80 border-t border-stone-200/80 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold tracking-widest text-pear uppercase block mb-2">ICHIKAWA SPECIALTIES</span>
+                <h2 class="font-maru font-bold text-2xl sm:text-3xl text-charcoal mb-3">市川の特産品・ご当地グルメ特集</h2>
+                <p class="text-sm text-charcoal-light leading-relaxed">
+                    江戸川の肥沃な土壌と東京湾の恵みが育んだ、市川市が誇る地域ブランドと伝統の味覚をご紹介します。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- 特産1: 市川の梨 -->
+                <article class="bg-white rounded-3xl overflow-hidden shadow-sm border border-stone-200/80 flex flex-col">
+                    <div class="h-44 bg-gradient-to-br from-amber-200 via-yellow-100 to-amber-3100" fill="none">
+                            <path d="M50 16 C50 24, 44 28, 44 28" stroke="#5B7A5E" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M50 18 C62 16, 70 24, 68 32 C58 32, 50 26, 50 18 Z" fill="#5B7A5E"/>
+                            <path d="M50 28 C32 28, 20 44, 20 64 C20 82, 34 92, 50 92 C66 92, 80 82, 80 64 C80 44, 68 28, 50 28 Z" fill="#D98A2B"/>
+                            <path d="M50 28 C36 28, 25 44, 25 64 C25 79, 36 88, 50 88" fill="#FDE68A" fill-opacity="0.45"/>
+                            <circle cx="38" cy="60" r="1.8" fill="#FEF3C7"/>
+                            <circle cx="62" cy="58" r="1.8" fill="#FEF3C7"/>
+                            <circle cx="52" cy="74" r="1.8" fill="#FEF3C7"/>
+                            <circle cx="42" cy="78" r="1.5" fill="#FEF3C7"/>
+                        </svg>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 text-amber-800 text-xs font-bold shadow-sm">
+                            地域団体商標登録
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-maru font-bold text-xl text-charcoal mb-2">市川の梨（幸水・豊水・新高）</h3>
+                        <p class="text-xs text-pear font-bold mb-3">旬の時期：8月上旬〜10月中旬</p>
+                        <p class="text-sm text-charcoal-light leading-relaxed mb-4 flex-1">
+                            200年以上の栽培歴史を持ち、千葉県内トップクラスの生産量を誇るブランド梨。大町梨街道沿いの直売所では朝採れの瑞々しい梨が並び、和洋菓子の素材としても愛されています。
+                        </p>
+                        <button onclick="quickKeyword('梨')" class="w-full py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-pear-dark font-bold text-xs transition-colors">
+                            梨を使ったスイーツ・お店を見る →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- 特産2: 行徳の海苔・三番瀬の恵み -->
+                <article class="bg-white rounded-3xl overflow-hidden shadow-sm border border-stone-200/80 flex flex-col">
+                    <div class="h-44 bg-gradient-to-br from-teal-800 via-edogawa to-cyan-700 relative flex items-center justify-center p-6 overflow-hidden">
+                        <svg class="w-28 h-28 text-white/90 drop-shadow-sm" viewBox="0 0 100 100" fill="none">
+                            <!-- 波と海苔のイラスト -->
+                            <rect x="24" y="22" width="52" height="44" rx="4" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+                            <line x1="24" y1="36" x2="76" y2="36" stroke="#334155" stroke-width="1.5" stroke-dasharray="3 3"/>
+                            <line x1="24" y1="52" x2="76" y2="52" stroke="#334155" stroke-width="1.5" stroke-dasharray="3 3"/>
+                            <path d="M14 74 Q32 64, 50 74 T86 74" stroke="#E0F2FE" stroke-width="4" stroke-linecap="round" fill="none"/>
+                            <path d="M14 84 Q32 74, 50 84 T86 84" stroke="#BAE6FD" stroke-width="4" stroke-linecap="round" fill="none"/>
+                        </svg>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 text-edogawa text-xs font-bold shadow-sm">
+                            江戸前・三番瀬の恵み
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-maru font-bold text-xl text-charcoal mb-2">行徳の海苔・三番瀬の魚介</h3>
+                        <p class="text-xs text-edogawa font-bold mb-3">旬の時期：冬の新海苔（12月〜2月）・通年</p>
+                        <p class="text-sm text-charcoal-light leading-relaxed mb-4 flex-1">
+                            江戸川河口に広がる干潟「三番瀬」は栄養豊富な漁場。香り高く口どけの良い「行徳海苔」や、アサリ・ホンビノス貝・江戸前寿司のネタなど、海の幸が市川の食卓を支えています。
+                        </p>
+                        <button onclick="filterByGenre('和食・寿司・料亭')" class="w-full py-2.5 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-edogawa font-bold text-xs transition-colors">
+                            和食・寿司の名店を見る →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- 特産3: 市川ラーメン激戦区文化 -->
+                <article class="bg-white rounded-3xl overflow-hidden shadow-sm border border-stone-200/80 flex flex-col">
+                    <div class="h-44 bg-gradient-to-br from-orange-200 via-amber-100 to-rose-200 relative flex items-center justify-center p-6 overflow-hidden">
+                        <svg class="w-28 h-28 text-charcoal drop-shadow-sm" viewBox="0 0 100 100" fill="none">
+                            <!-- ラーメン丼と麺 -->
+                            <path d="M22 36 Q32 24, 42 36 T62 36 T82 36" stroke="#D98A2B" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                            <path d="M18 46 H82 C82 70, 68 82, 50 82 C32 82, 18 70, 18 46 Z" fill="#2C3E50"/>
+                            <path d="M24 52 H76" stroke="#D98A2B" stroke-width="3" stroke-linecap="round"/>
+                            <rect x="36" y="82" width="28" height="6" rx="2" fill="#1E293B"/>
+                            <line x1="56" y1="22" x2="84" y2="30" stroke="#92400E" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="56" y1="28" x2="84" y2="34" stroke="#92400E" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 text-rose-700 text-xs font-bold shadow-sm">
+                            千葉県屈指の激戦区
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-maru font-bold text-xl text-charcoal mb-2">市川・本八幡ラーメン文化</h3>
+                        <p class="text-xs text-rose-600 font-bold mb-3">定番スポット：JR市川駅・本八幡駅周辺</p>
+                        <p class="text-sm text-charcoal-light leading-relaxed mb-4 flex-1">
+                            都内からのアクセスも良く、実力派店主が腕を振るう名店がひしめくラーメン激戦区。濃厚味噌、魚介豚骨つけ麺、淡麗煮干しなど多彩な一杯を求めて多くのファンが訪れます。
+                        </p>
+                        <button onclick="filterByGenre('ラーメン・麺類')" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition-colors">
+                            厳選ラーメン店を見る →
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- エリアガイドミニセクション -->
+    <section id="area-guide" class="hide-on-embed max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="bg-charcoal text-white rounded-3xl p-7 sm:p-10 shadow-lg relative overflow-hidden">
+    <!-- フッター（通常モード用） -->
+    <footer class="hide-on-embed bg-white border-t border-stone-200 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-pear flex items-center justify-center text-white font-bold text-sm">
+                    市
+                </div>
+                <div>
+                    <p class="font-maru font-bold text-charcoal text-sm">市川グルメガイド - ICHIKAWA GOURMET</p>
+                    <p class="text-xs text-charcoal-light">千葉県市川市の魅力ある食文化と名店を発信するローカルガイド</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <button onclick="openEmbedModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-pear-dark text-xs font-bold transition-colors">
+                    <i class="fa-solid fa-code"></i>
+                    <span>このガイドを他のサイトに貼る（埋め込みコード取得）</span>
+                </button>
+                <p class="text-xs text-stone-400">
+                    ※営業時間や定休日は変更になる場合があります。お出かけ前に店舗公式情報をご確認ください。
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- コンパクトフッター（埋め込みモード時のみ表示） -->
+    <footer class="show-on-embed hidden w-full bg-white border-t border-stone-200 py-3 px-4">
+        <div class="max-w-7xl mx-auto w-full flex flex-wrap items-center justify-between gap-2 text-xs text-charcoal-light">
+            <span class="font-maru font-bold text-charcoal">出典：市川グルメガイド - ICHIKAWA GOURMET</span>
+            <a id="embed-footer-link" href="#" target="_blank" rel="noopener noreferrer" class="text-pear-dark hover:underline font-bold">
+                特産品特集・エリアガイドを含むフル版を開く →
+            </a>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- 他のサイトに埋め込む（コード取得）モーダル -->
+    <!-- ========================================== -->
+    <div id="embed-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal-dark/60 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200 p-6 sm:p-8 relative" onclick="event.stopPropagation()">
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-stone-100">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-50 text-pear flex items-center justify-center text-lg border border-amber-200/80">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-maru font-bold text-xl sm:text-2xl text-charcoal">他のサイトに埋め込む</h3>
+                        <p class="text-xs sm:text-sm text-charcoal-light">WordPress、STUDIO、Wix、ブログ、HTMLページに貼り付けられます</p>
+                    </div>
+                </div>
+                <button onclick="closeEmbedModal()" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-charcoal flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-6 mt-6">
+                <!-- パターンA：コンパクト埋め込み -->
+                <div class="bg-ivory rounded-2xl p-4 sm:p-5 border border-stone-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-pear text-white text-[11px] font-bold mb-1">おすすめ・記事内パーツ向け</span>
+                            <h4 class="font-maru font-bold text-base text-charcoal">パターンA：コンパクト埋め込み（?embed=1）</h4>
+                        </div>
+                        <button onclick="copyEmbedCode('embed-code-compact')" class="px-4 py-2 rounded-xl bg-charcoal hover:bg-charcoal-dark text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition-colors">
+                            <i class="fa-regular fa-copy"></i>コードをコピー
+                        </button>
+                    </div>
+                    <p class="text-xs text-charcoal-light mb-3 leading-relaxed">
+                        大きなヒーローヘッダーとフッターを自動で非表示にし、店舗検索・一覧・詳細モーダルだけをスッキリ埋め込めるモードです。
+                    </p>
+                    <textarea id="embed-code-compact" readonly rows="3" onclick="this.select()"
+                              class="w-full p-3 rounded-xl bg-charcoal-dark text-amber-100 font-mono text-xs leading-relaxed border border-stone-700 focus:outline-none resize-none"></textarea>
+                </div>
+
+                <!-- パターンB：フル表示埋め込み -->
+                <div class="bg-ivory rounded-2xl p-4 sm:p-5 border border-stone-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-edogawa text-white text-[11px] font-bold mb-1">特設ページ・LP向け</span>
+                            <h4 class="font-maru font-bold text-base text-charcoal">パターンB：フル表示埋め込み（全コンテンツ表示）</h4>
+                        </div>
+                        <button onclick="copyEmbedCode('embed-code-full')" class="px-4 py-2 rounded-xl bg-charcoal hover:bg-charcoal-dark text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition-colors">
+                            <i class="fa-regular fa-copy"></i>コードをコピー
+                        </button>
+                    </div>
+                    <p class="text-xs text-charcoal-light mb-3 leading-relaxed">
+                        「市川の梨・行徳の海苔」特産品特集やエリア案内を含め、ガイド全体をそのままのサイズ感で埋め込みます。
+                    </p>
+                    <textarea id="embed-code-full" readonly rows="3" onclick="this.select()"
+                              class="w-full p-3 rounded-xl bg-charcoal-dark text-cyan-100 font-mono text-xs leading-relaxed border border-stone-700 focus:outline-none resize-none"></textarea>
+                </div>
+
+                <!-- 任意：高さ自動調整スクリプト例（折りたたみ） -->
+                <details class="group bg-amber-50/70 rounded-2xl border border-amber-200/80 overflow-hidden">
+                    <summary class="p-4 cursor-pointer font-maru font-bold text-xs sm:text-sm text-pear-dark flex items-center justify-between select-none">
+                        <span class="flex items-center gap-2">
+                            <i class="fa-solid fa-arrows-up-down"></i>
+                            【上級者向け・任意】iframe内のスクロールバーを消して高さを自動調整するスクリプト
+                        </span>
+                        <i class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180"></i>
+                    </summary>
+                    <div class="px-4 pb-4 pt-1 border-t border-amber-200/50">
+                        <p class="text-xs text-charcoal-light leading-relaxed mb-2.5">
+                            このガイドはコンテンツの高さが変わるたびに <code class="bg-white px-1.5 py-0.5 rounded text-charcoal font-mono">postMessage</code> で高さを親ページへ通知しています。埋め込み先のHTMLに以下のスクリプトを追記すると、検索結果の件数に応じてiframeの高さが自動伸縮します。
+                        </p>
+                        <div class="relative">
+                            <textarea id="embed-resize-script" readonly rows="5" onclick="this.select()"
+                                      class="w-full p-3 rounded-xl bg-charcoal-dark text-stone-200 font-mono text-[11px] leading-relaxed border border-stone-700 focus:outline-none resize-none"></textarea>
+                            <button onclick="copyEmbedCode('embed-resize-script')" class="mt-2 px-3.5 py-1.5 rounded-lg bg-pear hover:bg-pear-dark text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
+                                <i class="fa-regular fa-copy"></i>調整スクリプトをコピー
+                            </button>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-stone-100 flex justify-end">
+                <button onclick="closeEmbedModal()" class="px-6 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-charcoal font-bold text-sm transition-colors">
+                    閉じる
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 店舗詳細モーダル -->
+    <!-- ========================================== -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal-dark/60 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200 relative animate-[fadeIn_0.2s_ease-out]" onclick="event.stopPropagation()">
+            <!-- モーダルヘッダービジュアル -->
+            <div id="modal-visual-header" class="relative h-48 sm:h-56 flex items-center justify-center p-6">
+                <button onclick="closeDetailModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-charcoal shadow-md flex items-center justify-center transition-transform hover:scale-105 z-10">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <div id="modal-svg-container" class="transform scale-125"></div>
+                <div class="absolute bottom-4 left-5 flex flex-wrap gap-2">
+                    <span id="modal-area-badge" class="px-3 py-1 rounded-full bg-white/95 text-charcoal text-xs font-bold shadow-sm"></span>
+                    <span id="modal-genre-badge" class="px-3 py-1 rounded-full bg-charcoal/90 text-white text-xs font-bold shadow-sm"></span>
+                </div>
+            </div>
+
+            <!-- モーダル本文 -->
+            <div class="p-6 sm:p-8">
+                <div class="flex items-start justify-between gap-4 mb-4">
+                    <div>
+                        <p id="modal-catch" class="text-xs font-bold text-pear mb-1"></p>
+                        <h3 id="modal-title" class="font-maru font-bold text-2xl sm:text-3xl text-charcoal"></h3>
+                    </div>
+                    <button id="modal-fav-btn" onclick="toggleFavoriteFromModal()" class="shrink-0 flex items-center gap-1.5 px-4 py-2.5 rounded-2xl border font-bold text-sm transition-all">
+                        <i id="modal-fav-icon" class="fa-regular fa-heart"></i>
+                        <span id="modal-fav-text">保存</span>
+                    </button>
+                </div>
+
+                <p id="modal-description" class="text-sm sm:text-base text-charcoal-light leading-relaxed mb-6"></p>
+
+                <!-- おすすめメニューボックス -->
+                <div class="bg-amber-50/80 border border-amber-200/80 rounded-2xl p-4 sm:p-5 mb-6">
+                    <h4 class="font-maru font-bold text-sm text-pear-dark flex items-center gap-2 mb-2.5">
+                        <i class="fa-solid fa-star"></i>
+                        看板・おすすめメニュー
+                    </h4>
+                    <ul id="modal-menus" class="space-y-1.5 text-sm text-charcoal">
+                        <!-- JSで挿入 -->
+                    </ul>
+                </div>
+
+                <!-- 店舗基本データ -->
+                <div class="space-y-3 text-sm border-t border-stone-100 pt-5 mb-6">
+                    <div class="flex items-start gap-3">
+                        <span class="w-24 shrink-0 font-bold text-stone-400"><i class="fa-solid fa-yen-sign w-5 text-pear"></i>予算目安</span>
+                        <span id="modal-budget" class="text-charcoal font-medium"></span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-24 shrink-0 font-bold text-stone-400"><i class="fa-regular fa-clock w-5 text-pear"></i>営業時間</span>
+                        <span id="modal-hours" class="text-charcoal"></span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-24 shrink-0 font-bold text-stone-400"><i class="fa-regular fa-calendar-xmark w-5 text-pear"></i>定休日</span>
+                        <span id="modal-holiday" class="text-charcoal"></span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-24 shrink-0 font-bold text-stone-400"><i class="fa-solid fa-train w-5 text-pear"></i>アクセス</span>
+                        <span id="modal-access" class="text-charcoal"></span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-24 shrink-0 font-bold text-stone-400"><i class="fa-solid fa-location-dot w-5 text-pear"></i>住所</span>
+                        <span id="modal-address" class="text-charcoal"></span>
+                    </div>
+                </div>
+
+                <!-- アクションボタン -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a id="modal-map-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3.5 px-5 rounded-2xl bg-edogawa hover:bg-teal-800 text-white font-bold text-sm text-center shadow-sm transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-map-pin"></i>
+                        Googleマップで場所を見る
+                    </a>
+                    <button onclick="closeDetailModal()" class="py-3.5 px-6 rounded-2xl bg-stone-100 hover:bg-stone-200 text-charcoal font-bold text-sm transition-colors">
+                        閉じる
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 行きたいリスト（お気に入り）ドロワー -->
+    <!-- ========================================== -->
+    <div id="wishlist-drawer" class="fixed inset-0 z-50 hidden">
+        <!-- 背景オーバーレイ -->
+        <div onclick="toggleWishlistDrawer(false)" class="absolute inset-0 bg-charcoal-dark/50 backdrop-blur-xs transition-opacity"></div>
+        
+        <!-- 右側スライドパネル -->
+        <div class="absolute top-0 right-0 h-full w-full max-w-md bg-ivory shadow-2xl border-l border-stone-200 flex flex-col">
+            <div class="p-5 bg-white border-b border-stone-200 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-500 flex items-center justify-center">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-maru font-bold text-lg text-charcoal">行きたいリスト</h3>
+                        <p class="text-xs text-charcoal-light">気になるお店の保存・食べ歩きメモ</p>
+                    </div>
+                </div>
+                <button onclick="toggleWishlistDrawer(false)" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-charcoal flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- 食べ歩きプランメモ -->
+            <div class="p-4 bg-amber-50/70 border-b border-amber-200/70">
+                <label for="plan-memo" class="text-xs font-bold text-pear-dark flex items-center gap-1.5 mb-1.5">
+                    <i class="fa-solid fa-pen-to-square"></i>市川食べ歩きプランメモ（自動保存）
+                </label>
+                <textarea id="plan-memo" rows="2" placeholder="例：土曜日のランチはあけどやで味噌ラーメン、帰りに峰月堂で梨のお菓子を買う！" 
+                          class="w-full p-2.5 text-xs bg-white rounded-xl border border-amber-200 focus:outline-none focus:border-pear text-charcoal resize-none"></textarea>
+            </div>
+
+            <!-- 保存済みリスト本体 -->
+            <div id="wishlist-items-container" class="flex-1 overflow-y-auto p-4 space-y-3">
+                <!-- JSで動的生成 -->
+            </div>
+
+            <!-- フッター -->
+            <div class="p-4 bg-white border-t border-stone-200 flex items-center justify-between gap-3">
+                <button onclick="copyWishlistText()" class="flex-1 py-2.5 px-4 rounded-xl bg-charcoal hover:bg-charcoal-dark text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors">
+                    <i class="fa-regular fa-copy"></i>リストをテキストでコピー
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- トースト通知 -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+        <div class="bg-charcoal text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-full shadow-lg flex items-center gap-2">
+            <i id="toast-icon" class="fa-solid fa-check-circle text-pear"></i>
+            <span id="toast-message">保存しました</span>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JavaScript ロジック -->
+    <!-- ========================================== -->
+    <script>
+        // 1. 実在する市川市の厳選グルメデータ（14件）
+        const gourmetData = [
+            {
+                id: 'akedoya',
+                name: 'ら～麺あけどや',
+                catch: '5種の味噌×マスカルポーネの革命的一杯',
+                area: '市川駅周辺',
+                genre: 'ラーメン・麺類',
+                visualType: 'ramen-miso',
+                budget: '1,000円〜1,500円',
+                access: 'JR総武線「市川駅」南口より徒歩3分',
+                address: '千葉県市川市市川南1-2-22',
+                hours: '11:30〜15:00 / 18:00〜22:00（土日祝は通し営業の場合あり）',
+                holiday: '月曜日（祝日の場合は翌日休）',
+                description: '市川駅南口を代表する超人気ラーメン店。5種類の味噌を独自ブレンドしたスープに、マスカルポーネチーズや特製スパイスを合わせた「あけどや味噌ら〜麺」は、濃厚ながら後味まろやかで一度食べたら病みつきになる味わいです。',
+                menus: [
+                    'あけどや味噌ら〜麺（看板メニュー・濃厚クリーミー）',
+                    '胡麻味噌麺（香ばしい胡麻の風味が際立つ人気作）',
+                    '季節限定の創作味噌ラーメン'
+                ],
+                tags: ['味噌ラーメン', '行列店', '市川駅', 'チーズ', '濃厚']
+            },
+            {
+                id: 'montaichio',
+                name: '長男、もんたいちお',
+                catch: '濃厚魚介豚骨ポタージュの極太つけ麺',
+                area: '本八幡エリア',
+                genre: 'ラーメン・麺類',
+                visualType: 'tsukemen',
+                budget: '1,000円〜1,500円',
+                access: '京成本線「京成八幡駅」徒歩2分 / JR「本八幡駅」北口徒歩5分',
+                address: '千葉県市川市八幡4-4-9',
+                hours: '11:30〜15:00 / 17:30〜21:00',
+                holiday: '火曜日・水曜日',
+                description: '本八幡エリアで連日行列が絶えないつけ麺の名店。豚骨や鶏ガラ、魚介の旨味を凝縮した超濃厚ポタージュスープに、小麦の香り豊かなもちもちの極太麺が絡み合います。カフェのような清潔感ある店内も魅力です。',
+                menus: [
+                    '特製つけ麺（濃厚魚介豚骨スープ×極太麺）',
+                    '辛つけ麺（旨辛スパイスが食欲を刺激）',
+                    '〆のスープ割り（柚子香るさっぱり出汁）'
+                ],
+                tags: ['つけ麺', '魚介豚骨', '本八幡', '行列店', '極太麺']
+            },
+            {
+                id: 'ramen-itto',
+                name: 'ラーメン 一兎（いっと）',
+                catch: 'えぐみゼロの澄み切った極上煮干し出汁',
+                area: '市川駅周辺',
+                genre: 'ラーメン・麺類',
+                visualType: 'ramen-niboshi',
+                budget: '900円〜1,300円',
+                access: 'JR総武線「市川駅」北口より徒歩4分',
+                address: '千葉県市川市市川1-23-27',
+                hours: '11:30〜14:30 / 18:00〜21:00',
+                holiday: '水曜日',
+                description: '丁寧に下処理した数種類の煮干しからじっくり旨味だけを抽出した、雑味のない清湯スープが自慢。醤油のキレと煮干しの芳醇な香りが調和し、最後の一滴まで飲み干したくなる上品な一杯です。',
+                menus: [
+                    '特製煮干しラーメン（低温調理チャーシューと味玉付き）',
+                    '濃厚煮干しラーメン（煮干し好きにはたまらない一杯）',
+                    '和え玉（そのままでもスープに入れても絶品）'
+                ],
+                tags: ['煮干しラーメン', '醤油ラーメン', '市川駅', '淡麗', '和え玉']
+            },
+            {
+                id: 'restaurant-yamazaki',
+                name: 'レストラン ヤマザキ',
+                catch: '山崎製パン創業の地で味わう王道洋食',
+                area: '市川駅周辺',
+                genre: '洋食・イタリアン・フレンチ',
+                visualType: 'yoshoku',
+                budget: '1,200円〜2,500円',
+                access: 'JR総武線「市川駅」北口目の前（徒歩1分）',
+                address: '千葉県市川市市川1-9-2 サンプラザ35 2F',
+                hours: '11:00〜21:00',
+                holiday: '不定休（施設に準ずる）',
+                description: '市川市発祥の「山崎製パン」が手掛ける昭和レトロで落ち着いた雰囲気の洋食レストラン。肉汁あふれる和牛100%ハンバーグやとろとろ卵のオムライスとともに、焼きたての美味しいパンを楽しめます。',
+                menus: [
+                    '黒毛和牛100%ハンバーグステーキ（デミグラスソース）',
+                    '特製とろとろオムライス',
+                    'パン盛り合わせ＆季節のスープセット'
+                ],
+                tags: ['洋食', 'ハンバーグ', 'オムライス', '山崎製パン', '市川駅', '和牛']
+            },
+            {
+                id: 'tochigiya',
+                name: '料亭 栃木家（とちぎや）',
+                catch: '明治17年創業。日本庭園を望む全室個室の老舗',
+                area: '市川駅周辺',
+                genre: '和食・寿司・料亭',
+                visualType: 'kaiseki',
+                budget: '6,000円〜15,000円',
+                access: 'JR総武線「市川駅」北口より徒歩7分 / 京成「市川真間駅」徒歩5分',
+                address: '千葉県市川市市川2-31-14',
+                hours: '11:30〜14:30 / 17:00〜21:30（要予約制）',
+                holiday: '水曜日（不定休あり）',
+                description: '明治17年（1884年）創業、永井荷風など多くの文人墨客にも愛された市川を代表する老舗料亭。四季折々の風情を映す日本庭園を眺めながら、全室個室の静かな空間で旬の食材を活かした本格会席料理を堪能できます。',
+                menus: [
+                    '季節の昼会席（お祝いや顔合わせにも最適）',
+                    '旬彩夜の会席コース（江戸前と旬の山の幸）',
+                    'うなぎ蒲焼重（老舗の秘伝ダレ）'
+                ],
+                tags: ['料亭', '会席料理', '個室', '日本庭園', '老舗', '記念日']
+            },
+            {
+                id: 'trattoria-alponte',
+                name: 'トラットリア・アルポンテ',
+                catch: '道の駅いちかわ併設！市川野菜の本格イタリアン',
+                area: '道の駅・郊外',
+                genre: '洋食・イタリアン・フレンチ',
+                visualType: 'italian',
+                budget: '1,800円〜4,500円',
+                access: '「道の駅いちかわ」内（市川駅・国府台駅からバス利用可・駐車場完備）',
+                address: '千葉県市川市国分6-10-1 道の駅いちかわ内',
+                hours: '11:00〜15:00 / 17:30〜21:00',
+                holiday: '不定休（道の駅いちかわに準ずる）',
+                description: '日本橋浜町の名店「リストランテ・アルポンテ」の姉妹店として「道の駅いちかわ」にオープン。地元・市川産の新鮮な採れたて野菜や千葉県の魚介をふんだんに使った本格パスタやピッツァが気軽に味わえます。',
+                menus: [
+                    '市川産新鮮野菜のバーニャカウダ＆前菜盛り合わせ',
+                    '本日のおすすめ手打ちパスタランチ',
+                    '石窯風モチモチピッツァ マルゲリータ'
+                ],
+                tags: ['イタリアン', 'パスタ', '道の駅いちかわ', '地元野菜', 'ドライブ']
+            },
+            {
+                id: 'tsugihashi',
+                name: '話飲茶屋つぎはし',
+                catch: '真間山弘法寺の石段麓に佇む癒やしの古民家風茶屋',
+                area: '市川真間・国府台',
+                genre: 'カフェ・スイーツ・パン',
+                visualType: 'cafe',
+                budget: '800円〜1,500円',
+                access: '京成本線「市川真間駅」徒歩9分 / JR「市川駅」北口徒歩14分',
+                address: '千葉県市川市真間4-5-22',
+                hours: '10:00〜17:00',
+                holiday: '月曜日・火曜日',
+                description: '万葉集にも詠まれた歴史ある真間山弘法寺の参道石段のすぐ麓にある憩いの茶屋。サイフォンで一杯ずつ丁寧に抽出するオリジナルブレンドコーヒーと、手作り甘味や軽食で散策の疲れを癒やせます。',
+                menus: [
+                    'サイフォン抽出 オリジナルブレンド珈琲',
+                    '自家製あんみつ＆抹茶セット',
+                    'つぎはし特製トーストプレート'
+                ],
+                tags: ['カフェ', 'コーヒー', '真間山弘法寺', '和スイーツ', '散策']
+            },
+            {
+                id: 'sushi-masahiro',
+                name: '鮨まさひろ',
+                catch: 'カウンター7席の隠れ家で味わう珠玉の江戸前鮨',
+                area: '本八幡エリア',
+                genre: '和食・寿司・料亭',
+                visualType: 'sushi',
+                budget: '8,000円〜15,000円',
+                access: 'JR総武線・都営新宿線「本八幡駅」北口より徒歩4分',
+                address: '千葉県市川市八幡2-14-15',
+                hours: '17:30〜22:30（完全予約制・二部制の場合あり）',
+                holiday: '日曜日・祝日',
+                description: '本八幡の路地にひっそりと構えるカウンターわずか7席の隠れ家寿司店。豊洲や三番瀬・東京湾から仕入れた旬の魚介に丁寧な江戸前の仕事（締め・熟成・煮切り）を施し、1貫ずつ最高のタイミングで握りたてを提供します。',
+                menus: [
+                    'おまかせ握りコース（旬のつまみと握り12貫前後）',
+                    '江戸前コハダ・穴子の煮切り握り',
+                    '厳選地酒ペアリング'
+                ],
+                tags: ['寿司', '江戸前鮨', 'カウンター', '隠れ家', '本八幡', '地酒']
+            },
+            {
+                id: 'bistro-bocchi',
+                name: 'フレンチ大衆食堂 ボッチ',
+                catch: '肩肘張らずに楽しむ本格ビストロ料理とワイン',
+                area: '市川真間・国府台',
+                genre: '洋食・イタリアン・フレンチ',
+                visualType: 'french',
+                budget: '3,500円〜5,500円',
+                access: '京成本線「市川真間駅」徒歩1分 / JR「市川駅」北口徒歩6分',
+                address: '千葉県市川市真間1-14-1',
+                hours: '11:30〜14:00 / 17:30〜22:30',
+                holiday: '月曜日',
+                description: '「ドレスコードなしで本格フレンチを日常に」がコンセプトの人気ビストロ。ボリューム満点のパテ・ド・カンパーニュや牛ほほ肉の赤ワイン煮込みなど、シェフの確かな技術が光る料理と厳選ワインが楽しめます。',
+                menus: [
+                    '名物・肉厚パテ・ド・カンパーニュ',
+                    '国産牛ほほ肉の赤ワイン煮込み',
+                    'コスパ抜群のプリフィクスランチコース'
+                ],
+                tags: ['フレンチ', 'ビストロ', 'ワイン', '市川真間', 'ランチ']
+            },
+            {
+                id: 'hougetsudo-monpelier',
+                name: '和菓子 峰月堂 / 創作洋菓子 モンペリエ',
+                catch: '市川名産の梨を使った銘菓「ありのみ」と地元洋菓子',
+                area: '市川駅周辺',
+                genre: 'カフェ・スイーツ・パン',
+                visualType: 'pear-sweets',
+                budget: '500円〜2,000円',
+                access: 'JR総武線「市川駅」北口・真間エリア周辺',
+                address: '千葉県市川市真間1-11-3（峰月堂） / 市川市市川1-12-22（モンペリエ）',
+                hours: '9:30〜19:00',
+                holiday: '水曜日（店舗により異なる）',
+                description: '市川市特産の「梨」の魅力を詰め込んだ銘菓を味わうならここ。和菓子の「峰月堂」では梨の実を模した上品な和菓子「ありのみ」が定番。洋菓子の「モンペリエ」では梨を使ったケーキや焼き菓子が市川土産として大人気です。',
+                menus: [
+                    '市川銘菓「ありのみ」（梨の風味豊かな上品和菓子）',
+                    '市川の梨パイ・梨のタルト（季節限定）',
+                    '市川ちもと・手作り焼き菓子ギフト'
+                ],
+                tags: ['市川の梨', 'スイーツ', '和菓子', '洋菓子', 'お土産', '市川駅']
+            },
+            {
+                id: 'grand-dolce',
+                name: 'グランドルチェ「本八幡カステラ」',
+                catch: '野田の醤油が隠し味！香ばしく甘さ控えめな名物カステラ',
+                area: '本八幡エリア',
+                genre: 'カフェ・スイーツ・パン',
+                visualType: 'castella',
+                budget: '800円〜2,200円',
+                access: 'JR「本八幡駅」・京成「京成八幡駅」周辺（市川市推奨土産品）',
+                address: '千葉県市川市八幡エリア（催事・提携販売含む）',
+                hours: '10:00〜19:00',
+                holiday: '不定休',
+                description: '千葉県野田市の香り高い醤油を隠し味に使用した、市川市推奨の銘菓「本八幡カステラ」。しっとりとした生地に醤油のほのかな香ばしさとコクが重なり、甘さ控えめで上品な後味が幅広い世代に喜ばれています。',
+                menus: [
+                    '本八幡カステラ（プレーン・醤油風味）',
+                    '本八幡カステラ 抹茶・黒糖詰め合わせ',
+                    '贈答用木箱入りギフトセット'
+                ],
+                tags: ['カステラ', '本八幡', 'お土産', '和洋菓子', '醤油スイーツ']
+            },
+            {
+                id: 'yakiniku-kei',
+                name: '焼肉 圭 はなれ',
+                catch: '部位ごとの最適カットで味わう厳選黒毛和牛',
+                area: '本八幡エリア',
+                genre: '居酒屋・肉料理',
+                visualType: 'yakiniku',
+                budget: '5,000円〜8,000円',
+                access: 'JR総武線「本八幡駅」南口より徒歩3分',
+                address: '千葉県市川市南八幡4-7-12',
+                hours: '17:00〜23:00（土日祝は16:00〜）',
+                holiday: '不定休',
+                description: 'A5ランクを中心とした厳選黒毛和牛を、職人が部位ごとの繊維を見極めて最適に手切りするモダン焼肉店。秘伝の自家製揉みダレと洗いダレで、上質な脂の甘みをさっぱりと堪能できます。半個室もありデートや会食にも好評です。',
+                menus: [
+                    '厚切り特上タン塩＆厳選ハラミ',
+                    '本日の黒毛和牛希少部位5種盛り合わせ',
+                    '自家製冷麺＆とろける炙りユッケ'
+                ],
+                tags: ['焼肉', '黒毛和牛', '本八幡', '肉料理', '半個室', 'ディナー']
+            },
+            {
+                id: 'ookawa-suisan-gyotoku',
+                name: '行徳 魚河岸・海鮮食堂',
+                catch: '三番瀬の恵みと豊洲直送の鮮魚を豪快に！',
+                area: '道の駅・郊外',
+                genre: '和食・寿司・料亭',
+                visualType: 'seafood',
+                budget: '1,200円〜2,800円',
+                access: '東京メトロ東西線「行徳駅」・「妙典駅」周辺エリア',
+                address: '千葉県市川市行徳駅前・塩焼エリア',
+                hours: '11:30〜14:30 / 17:00〜22:00',
+                holiday: '水曜日',
+                description: 'かつて製塩と海苔養殖・漁業で栄えた行徳エリアならではの海鮮グルメ。三番瀬名物のホンビノス貝の酒蒸しや、香り豊かな行徳海苔をたっぷり使った海鮮丼など、港町情緒あふれる旬の魚介料理が楽しめます。',
+                menus: [
+                    '行徳海苔たっぷり特製海鮮丼',
+                    '三番瀬産ホンビノス貝の酒蒸し・焼き貝',
+                    '旬の地魚お刺身盛り合わせ定食'
+                ],
+                tags: ['海鮮', '行徳海苔', '三番瀬', 'ホンビノス貝', '和食', 'ランチ']
+            },
+            {
+                id: 'ichikawa-bakery-peters',
+                name: '石窯パン工房 ピーターパン 小麦の郷店',
+                catch: '市川の朝を彩る！焼きたてカレーパンと塩バターロール',
+                area: '道の駅・郊外',
+                genre: 'カフェ・スイーツ・パン',
+                visualType: 'bakery',
+                budget: '500円〜1,200円',
+                access: 'JR武蔵野線「市川大野駅」徒歩12分 / 大町梨街道近く（駐車場完備）',
+                address: '千葉県市川市大野町3-1551-1',
+                hours: '7:00〜19:00',
+                holiday: '木曜日',
+                description: '市川大野・大町梨街道エリアで朝7時から賑わう大人気ベーカリー。スペイン製石窯で焼き上げる「コクうまカレーパン」や「元気印のメロンパン」は、次々と揚げたて・焼きたてが並び、無料コーヒーサービスとともにテラス席で楽しめます。',
+                menus: [
+                    'コクうまカレーパン（牛肉と野菜の旨味たっぷり）',
+                    '元気印のメロンパン（外はカリッと中はふんわり）',
+                    '塩バターロール＆季節のフルーツデニッシュ'
+                ],
+                tags: ['パン屋', 'ベーカリー', 'カレーパン', 'モーニング', '大町梨街道', '駐車場']
+            }
+        ];
+
+        // エリア＆ジャンル定義
+        const areas = ['すべて', '市川駅周辺', '本八幡エリア', '市川真間・国府台', '道の駅・郊外'];
+        const genres = [
+            { label: 'すべて', icon: 'fa-border-all' },
+            { label: 'ラーメン・麺類', icon: 'fa-bowl-rice' },
+            { label: '和食・寿司・料亭', icon: 'fa-fish' },
+            { label: '洋食・イタリアン・フレンチ', icon: 'fa-utensils' },
+            { label: 'カフェ・スイーツ・パン', icon: 'fa-mug-hot' },
+            { label: '居酒屋・肉料理', icon: 'fa-fire-burner' }
+        ];
+
+        // 状態管理
+        let state = {
+            selectedArea: 'すべて',
+            selectedGenre: 'すべて',
+            searchQuery: '',
+            favorites: JSON.parse(localStorage.getItem('ichikawa_gourmet_favs') || '[]'),
+            memo: localStorage.getItem('ichikawa_gourmet_memo') || '',
+            currentModalId: null
+        };
+
+        // ジャンル別の美しいグラデーション＆カスタムSVGイラスト生成
+        function getVisualHeaderHTML(visualType) {
+            const configs = {
+                'ramen-miso': {
+                    bg: 'from-amber-500 via-orange-400 to-yellow-500',
+                    svg: `<svg class="w-24 h-24 text-white drop-shadow" viewBox="0 0 100 100" fill="none">
+                            <path d="M20 44 H80 C80 68, 66 80, 50 80 C34 80, 20 68, 20 44 Z" fill="currentColor" fill-opacity="0.95"/>
+                            <ellipse cx="50" cy="44" rx="30" ry="7" fill="#FDE68A"/>
+                            <circle cx="42" cy="43" r="6" fill="#FFFBEB"/>
+                            <circle cx="58" cy="44" r="5" fill="#92400E"/>
+                            <path d="M34 26 Q38 18, 34 12 M50 24 Q54 16, 50 10 M66 26 Q70 18, 66 12" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                          </svg>`
+                },
+                'tsukemen': {
+                    bg: 'from-stone-800 via-amber-800 to-orange-700',
+                    svg: `<svg class="w-24 h-24 text-amber-200 drop-shadow" viewBox="0 0 100 100" fill="none">
+                            <path d="M14 52 H52 C52 72, 42 82, 33 82 C24 82, 14 72, 14 52 Z" fill="#F59E0B"/>
+                            <path d="M48 44 H88 C88 68, 78 82, 68 82 C58 82, 48 68, 48 44 Z" fill="white" fill-opacity="0.9"/>
+                            <path d="M54 44 Q68 32, 82 44" stroke="#FDE68A" stroke-width="5" stroke-linecap="round"/>
+                            <line x1="56" y1="24" x2="86" y2="30" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                          </svg>`
+                },
+                'ramen-niboshi': {
+                    bg: 'from-edogawa via-teal-600 to-cyan-700',
+                    svg: `<svg class="w-24 h-24 text-white drop-shadow" viewBox="0 0 100 100" fill="none">
+                            <path d="M20 45 H80 C80 68, 66 80, 50 80 C34 80, 20 68, 20 45 Z" fill="currentColor" fill-opacity="0.92"/>
+                            <path d="M28 45 Q50 38, 72 45" stroke="#FDE68A" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M36 28 C44 22, 56 22, 64 28 C56 34, 44 34, 36 28 Z" fill="#E0F2FE"/>
+                            <path d="M64 28 L72 23 L70 28 L72 33 Z" fill="#E0F2FE"/>
+                          </svg>`
+                },
+                'yoshoku': {
+                    bg: 'from-rose-700 via-red-600 to-amber-600',
+                    svg: `<svg class="w-24 h-24 text-white drop-shadow" viewBox="0 0 100 100" fill="none">
+                            <ellipse cx="50" cy="62" rx="34" ry="14" fill="white" fill-opacity="0.92"/>
+                            <ellipse cx="50" cy="56" rx="20" ry="10" fill="#78350F"/>
+                            <path d="M36 52 Q50 46, 64 52" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M24 26 V42 M20 26 V34 M28 26 V34" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M76 26 V42 C76 34, 80 32, 76 26 Z" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                          </svg>`
+                },
+                'kaiseki': {
+                    bg: 'from-emerald-900 via-matcha to-teal-800',
+                    svg: `<svg class="w-24 h-24 text-amber-100 drop-shadow" viewBox="0 0 100 100" fill="none">
+                            <rect x="22" y="32" width="56" height="42" rx="6" fill="currentColor" fill-opacity="0.9" stroke="#D98A2B" stroke-width="3"/>
+                            <line x1="50" y1="32" x2="50" y2="74" stroke="#D98A2B" stroke-width="2"/>
+                            <line x1="22" y1="53" x2="78" y2="53" stroke="#D98A2B" stroke-width="2"/>
+                            <circle cx="36" cy="43" r="5" fill="#E11D48"/>
+                            <circle cx="64" cy="63" r="5" fill="#5B7A5E"/>
+                          </svg>`
+                },
+                'italian': {
+                    bg: 'from-emerald-600 via-green-600 to-lime-600',
+                    svg: `<svg class="w-24 h-24 text-white drop-shadow" viewBox="0 0 100 100" fill="none">
+                            <circle cx="50" cy="54" r="28" fill="#FEF3C7" stroke="white" stroke-width="4"/>
+                            <circle cx="42" cy="48" r="4" fill="#DC2626"/>
+                            <circle cx="58" cy="52" r="4" fill="#DC2626"/>
+                            <circle cx="48" cy="64" r="4" fill="#DC2626"/>
+                            <path d="M52 44 C56 40, 62 42, 60 46 Z" fill="#16A34A"/>
+                            <path d="M36 58 C40 54, 46 56, 44 60 Z" fill="#16A34A"/>
+                          </svg>`
+                },
+                'cafe': {
+                    bg: 'from-amber-800 via-yellow-800 to-stone-700',
+                    svg: `<svg class="w-24 h-24 text-amber-100 drop-shadow" viewBox="0 0 100 100" fill="none">
+                            <path d="M28 42 H66 V60 C66 72, 58 78, 47 78 C36 78, 28 72, 28 60 V42 Z" fill="currentColor"/>
+                            <path d="M66 46 H74 C78 46, 80 50, 80 54 C80 58, 78 62, 74 62 H66" stroke="currentColor" stroke-width="4"/>
+                            <line x1="22" y1="82" x2="72" y2="82" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M40 30 Q44 22, 40 16 M54 30 Q58 22, 54 16" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/>
+                          </svg>`
+                },
+                'sushi': {
+                    bg: 'from-slate-800 via-charcoal to-indigo-950',
+                    svg: `<svg class="w-24 h-24 text-white drop-shadow" viewBox="0 0 100 100" fill="none">
+                            <rect x="20" y="64" width="60" height="8" rx="2" fill="#D98A2B"/>
+                            <rect x="28" y="48" width="44" height="16" rx="6" fill="white"/>
+                            <path d="M24 48 C24 38, 76 38, 76 48 Z" fill="#F43F5E"/>
+                            <path d="M34 42 L44 47 M48 41 L58 47 M62 42 L70 47" stroke="#FECDD3" stroke-width="2" stroke-linecap="round"/>
+                          </svg>`
+                },
+                'french': {
+                    bg: 'from-purple-900 via-rose-900 to-charcoal',
+                    svg: `<svg class="w-24 h-24 text-rose-100 drop-shadow" viewBox="0 0 100 100" fill="none">
+                            <path d="M34 24 H66 L62 46 C60 56, 40 56, 38 46 L34 24 Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="3"/>
+                            <path d="M37 38 H63 L61 46 C59 54, 41 54, 39 46 Z" fill="#E11D48"/>
+                            <line x1="50" y1="54" x2="50" y2="78" stroke="currentColor" stroke-width="3"/>
+                            <line x1="36" y1="78" x2="64" y2="78" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                          </svg>`
+                },
+                'pear-sweets': {
+                    bg: 'from-amber-400 via-pear to-yellow-600',
+                    svg: `<svg class="w-24 h-24 text-white drop-shadow" viewBox="0 0 100 100" fill="none">
+                            <path d="M50 18 C50 25, 45 28, 45 28" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+                            <path d="M50 20 C60 18, 67 24, 65 31 C56 31, 50 26, 50 20 Z" fill="#5B7A5E"/>
+                            <path d="M50 28 C34 28, 24 42, 24 60 C24 76, 36 86, 50 86 C64 86, 76 76, 76 60 C76 42, 66 28, 50 28 Z" fill="currentColor" fill-opacity="0.95"/>
+                            <circle cx="40" cy="58" r="2" fill="#D98A2B"/>
+                            <circle cx="60" cy="56" r="2" fill="#D98A2B"/>
+                            <circle cx="50" cy="70" r="2" fill="#D98A2B"/>
+                          </svg>`
+                },
+                'castella': {
+                    bg: 'from-amber-600 via-yellow-600 to-amber-800',
+                    svg: `<svg class="w-24 h-24 text-amber-100 drop-shadow" viewBox="0 0 100 100" fill="none">
+                            <path d="M24 44 L50 32 L76 44 V68 L50 80 L24 68 Z" fill="#FDE68A"/>
+                            <path d="M24 44 L50 32 L76 44 L50 56 Z" fill="#78350F"/>
+                            <path d="M50 56 L76 44 V68 L50 80 Z" fill="#F59E0B"/>
+                          </svg>`
+                },
+                'yakiniku': {
+                    bg: 'from-red-900 via-rose-800 to-stone-900',
+                    svg: `<svg class="w-24 h-24 text-rose-200 drop-shadow" viewBox="0 0 100 100" fill="none">
+                            <ellipse cx="50" cy="56" rx="30" ry="18" fill="#E11D48" stroke="white" stroke-width="3"/>
+                            <path d="M32 52 Q42 46, 52 54 T70 52" stroke="#FFE4E6" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M36 62 Q48 56, 64 62" stroke="#FFE4E6" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M44 28 C44 20, 52 20, 50 14 C56 18, 58 26, 52 30 Z" fill="#F59E0B"/>
+                          </svg>`
+                },
+                'seafood': {
+                    bg: 'from-sky-700 via-edogawa to-blue-900',
+                    svg: `<svg class="w-24 h-24 text-white drop-shadow" viewBox="0 0 100 100" fill="none">
+                            <path d="M24 50 C24 68, 36 78, 50 78 C64 78, 76 68, 76 50 Z" fill="currentColor" fill-opacity="0.92"/>
+                            <circle cx="40" cy="44" r="8" fill="#F43F5E"/>
+                            <circle cx="56" cy="42" r="9" fill="#F59E0B"/>
+                            <rect x="44" y="34" width="16" height="10" rx="2" fill="#1E293B"/>
+                          </svg>`
+                },
+                'bakery': {
+                    bg: 'from-orange-400 via-amber-500 to-yellow-600',
+                    svg: `<svg class="w-24 h-24 text-white drop-shadow" viewBox="0 0 100 100" fill="none">
+                            <path d="M22 62 C22 40, 78 40, 78 62 C78 70, 70 74, 50 74 C30 74, 22 70, 22 62 Z" fill="currentColor" fill-opacity="0.95"/>
+                            <path d="M38 46 L42 54 M50 44 L50 53 M62 46 L58 54" stroke="#D98A2B" stroke-width="3" stroke-linecap="round"/>
+                          </svg>`
+                }
+            };
+            const item = configs[visualType] || configs['pear-sweets'];
+            return {
+                bgClass: `bg-gradient-to-br ${item.bg}`,
+                svgHTML: item.svg
+            };
+        }
+
+        // 初期化処理
+        document.addEventListener('DOMContentLoaded', () => {
+            initEmbedMode();
+            setupResizeNotifier();
+            renderAreaFilters();
+            renderGenreFilters();
+            renderGourmetCards();
+            updateWishlistUI();
+// ... existing code ... -->
+            // モーダルの背景クリックで閉じる
+            document.getElementById('detail-modal').addEventListener('click', closeDetailModal);
+            document.getElementById('embed-modal').addEventListener('click', closeEmbedModal);
+            
+            // Escキーでモーダル・ドロワーを閉じる
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeDetailModal();
+                    closeEmbedModal();
+                    toggleWishlistDrawer(false);
+                }
+            });
+        });
+
+        // 埋め込みモード（?embed=1 または iframe内表示）の判定と初期化
+        function initEmbedMode() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const isEmbedParam = urlParams.get('embed') === '1';
+            let isInIframe = false;
+            try {
+                isInIframe = window.self !== window.top;
+            } catch (e) {
+                isInIframe = true;
+            }
+
+            // 元サイト（?embed=1 を除いたURL）のリンク生成
+            const cleanUrl = new URL(window.location.href);
+            cleanUrl.searchParams.delete('embed');
+            const fullSiteHref = cleanUrl.toString();
+
+            const fullLinkEl = document.getElementById('open-full-site-link');
+            const footerLinkEl = document.getElementById('embed-footer-link');
+            if (fullLinkEl) fullLinkEl.href = fullSiteHref;
+            if (footerLinkEl) footerLinkEl.href = fullSiteHref;
+
+            if (isEmbedParam || isInIframe) {
+                document.body.classList.add('is-embedded');
+            }
+        }
+
+        // 親ページへコンテンツ高さを通知する ResizeObserver 設定
+        function setupResizeNotifier() {
+            const sendHeight = () => {
+                if (window.parent && window.parent !== window) {
+                    const height = Math.max(
+                        document.body.scrollHeight,
+                        document.documentElement.scrollHeight
+                    );
+                    window.parent.postMessage({
+                        type: 'ichikawa-gourmet-resize',
+                        height: height
+                    }, '*');
+                }
+            };
+
+            if ('ResizeObserver' in window) {
+                const observer = new ResizeObserver(() => {
+                    sendHeight();
+                });
+                observer.observe(document.body);
+            }
+            window.addEventListener('load', sendHeight);
+            window.addEventListener('resize', sendHeight);
+            sendHeight();
+        }
+
+        // 埋め込みコード生成＆モーダル開閉
+        function openEmbedModal() {
+            const baseUrlObj = new URL(window.location.href);
+            baseUrlObj.hash = '';
+            baseUrlObj.searchParams.delete('embed');
+            const fullUrl = baseUrlObj.toString();
+
+            const compactUrlObj = new URL(fullUrl);
+            compactUrlObj.searchParams.set('embed', '1');
+            const compactUrl = compactUrlObj.toString();
+
+            const compactIframeCode = `<iframe id="ichikawa-gourmet-frame" src="${compactUrl}" width="100%" height="820" style="border: 1px solid #e7e5e4; border-radius: 16px; max-width: 100%; display: block;" title="市川グルメガイド" loading="lazy"></iframe>`;
+            const fullIframeCode = `<iframe id="ichikawa-gourmet-frame-full" src="${fullUrl}?embed=0" width="100%" height="1200" style="border: 1px solid #e7e5e4; border-radius: 16px; max-width: 100%; display: block;" title="市川グルメガイド（フル表示）" loading="lazy"></iframe>`;
+            const resizeScriptCode = `<script>
+window.addEventListener('message', function(e) {
+  if (e.data && e.data.type === 'ichikawa-gourmet-resize') {
+    var frame = document.getElementById('ichikawa-gourmet-frame') || document.getElementById('ichikawa-gourmet-frame-full');
+    if (frame && e.data.height) { frame.style.height = e.data.height + 'px'; }
+  }
+});
+<\/script>`;
+
+            document.getElementById('embed-code-compact').value = compactIframeCode;
+            document.getElementById('embed-code-full').value = fullIframeCode;
+            document.getElementById('embed-resize-script').value = resizeScriptCode;
+
+            const modal = document.getElementById('embed-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeEmbedModal() {
+            const modal = document.getElementById('embed-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function copyEmbedCode(textareaId) {
+            const textarea = document.getElementById(textareaId);
+            if (!textarea) return;
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('コピーしました！貼り付け先のHTMLエディタにペーストしてください', 'fa-check-circle text-pear');
+            } catch (err) {
+                showToast('コピーに失敗しました。手動で選択してコピーしてください', 'fa-circle-xmark text-rose-400');
+            }
+        }
+
+        // エリアフィルターボタン生成
+        function renderAreaFilters() {
+            const container = document.getElementById('area-filters');
+            container.innerHTML = areas.map(area => {
+                const isActive = state.selectedArea === area;
+                return `
+                    <button onclick="setAreaFilter('${area}')" 
+                            class="shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                                isActive 
+                                ? 'bg-charcoal text-white shadow-sm' 
+                                : 'bg-ivory hover:bg-amber-50 text-charcoal-light border border-stone-200'
+                            }">
+                        ${area}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // ジャンルフィルターボタン生成
+        function renderGenreFilters() {
+            const container = document.getElementById('genre-filters');
+            container.innerHTML = genres.map(g => {
+                const isActive = state.selectedGenre === g.label;
+                return `
+                    <button onclick="setGenreFilter('${g.label}')" 
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-all ${
+                                isActive 
+                                ? 'bg-pear text-white shadow-sm' 
+                                : 'bg-white hover:bg-amber-50 text-charcoal border border-stone-200'
+                            }">
+                        <i class="fa-solid ${g.icon} ${isActive ? 'text-white' : 'text-pear'}"></i>
+                        <span>${g.label}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // フィルター操作関数
+        function setAreaFilter(area) {
+            state.selectedArea = area;
+            renderAreaFilters();
+            renderGourmetCards();
+        }
+
+        function setGenreFilter(genre) {
+            state.selectedGenre = genre;
+            renderGenreFilters();
+            renderGourmetCards();
+        }
+
+        function filterByGenre(genre) {
+            state.selectedArea = 'すべて';
+            state.selectedGenre = genre;
+            state.searchQuery = '';
+            document.getElementById('filter-search-input').value = '';
+            document.getElementById('hero-search-input').value = '';
+            toggleClearButton();
+            renderAreaFilters();
+            renderGenreFilters();
+            renderGourmetCards();
+            document.getElementById('gourmet-list').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function selectAreaAndScroll(area) {
+            state.selectedArea = area;
+            state.selectedGenre = 'すべて';
+            renderAreaFilters();
+            renderGenreFilters();
+            renderGourmetCards();
+            document.getElementById('gourmet-list').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function quickKeyword(keyword) {
+            state.selectedArea = 'すべて';
+            state.selectedGenre = 'すべて';
+            state.searchQuery = keyword;
+            document.getElementById('filter-search-input').value = keyword;
+            document.getElementById('hero-search-input').value = keyword;
+            toggleClearButton();
+            renderAreaFilters();
+            renderGenreFilters();
+            renderGourmetCards();
+            document.getElementById('gourmet-list').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function clearSearchInput() {
+            state.searchQuery = '';
+            document.getElementById('filter-search-input').value = '';
+            document.getElementById('hero-search-input').value = '';
+            toggleClearButton();
+            renderGourmetCards();
+        }
+
+        function toggleClearButton() {
+            const btn = document.getElementById('clear-search-btn');
+            if (state.searchQuery.trim().length > 0) {
+                btn.classList.remove('hidden');
+            } else {
+                btn.classList.add('hidden');
+            }
+        }
+
+        function resetAllFilters() {
+            state.selectedArea = 'すべて';
+            state.selectedGenre = 'すべて';
+            state.searchQuery = '';
+            document.getElementById('filter-search-input').value = '';
+            document.getElementById('hero-search-input').value = '';
+            toggleClearButton();
+            renderAreaFilters();
+            renderGenreFilters();
+            renderGourmetCards();
+        }
+
+        function scrollToSearch() {
+            document.getElementById('gourmet-list').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // カード一覧のレンダリング
+        function renderGourmetCards() {
+            const grid = document.getElementById('gourmet-grid');
+            const emptyState = document.getElementById('empty-state');
+            const countEl = document.getElementById('result-count');
+            const summaryEl = document.getElementById('active-filter-summary');
+            const resetBtn = document.getElementById('reset-filters-btn');
+
+            const query = state.searchQuery.trim().toLowerCase();
+
+            const filtered = gourmetData.filter(item => {
+                const matchArea = state.selectedArea === 'すべて' || item.area === state.selectedArea;
+                const matchGenre = state.selectedGenre === 'すべて' || item.genre === state.selectedGenre;
+                const matchQuery = !query || 
+                    item.name.toLowerCase().includes(query) ||
+                    item.catch.toLowerCase().includes(query) ||
+                    item.description.toLowerCase().includes(query) ||
+                    item.area.toLowerCase().includes(query) ||
+                    item.genre.toLowerCase().includes(query) ||
+                    item.menus.some(m => m.toLowerCase().includes(query)) ||
+                    item.tags.some(t => t.toLowerCase().includes(query));
+
+                return matchArea && matchGenre && matchQuery;
+            });
+
+            countEl.textContent = filtered.length;
+
+            // アクティブ条件表示
+            const activeParts = [];
+            if (state.selectedArea !== 'すべて') activeParts.push(`エリア: ${state.selectedArea}`);
+            if (state.selectedGenre !== 'すべて') activeParts.push(`ジャンル: ${state.selectedGenre}`);
+            if (query) activeParts.push(`キーワード: "${state.searchQuery}"`);
+
+            if (activeParts.length > 0) {
+                summaryEl.textContent = `（${activeParts.join(' / ')}）`;
+                resetBtn.classList.remove('hidden');
+            } else {
+                summaryEl.textContent = '';
+                resetBtn.classList.add('hidden');
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(item => {
+                const visual = getVisualHeaderHTML(item.visualType);
+                const isFav = state.favorites.includes(item.id);
+
+                return `
+                    <article onclick="openDetailModal('${item.id}')" class="gourmet-card bg-white rounded-3xl overflow-hidden border border-stone-200/80 shadow-xs flex flex-col cursor-pointer group">
+                        <!-- ビジュアルヘッダー -->
+                        <div class="relative h-44 ${visual.bgClass} flex items-center justify-center p-5 overflow-hidden">
+                            <div class="group-hover:scale-110 transition-transform duration-300">
+                                ${visual.svgHTML}
+                            </div>
+
+                            <!-- エリア＆ジャンルタグ -->
+                            <div class="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5 pr-12">
+                                <span class="px-2.5 py-1 rounded-full bg-white/95 text-charcoal text-[11px] font-bold shadow-xs">
+                                    <i class="fa-solid fa-location-dot text-pear mr-1"></i>${item.area}
+                                </span>
+                            </div>
+
+                            <!-- お気に入り保存ボタン -->
+                            <button onclick="event.stopPropagation(); toggleFavorite('${item.id}', this)" 
+                                    aria-label="行きたいリストに保存"
+                                    class="absolute top-3 right-3 w-10 h-10 rounded-full bg-white/95 hover:bg-white shadow-md flex items-center justify-center transition-transform active:scale-90 z-10">
+                                <i class="${isFav ? 'fa-solid fa-heart text-rose-500' : 'fa-regular fa-heart text-stone-400 hover:text-rose-500'} text-lg"></i>
+                            </button>
+
+                            <span class="absolute bottom-3 left-3.5 px-2.5 py-0.5 rounded-md bg-charcoal/80 backdrop-blur-xs text-white text-[11px] font-medium">
+                                ${item.genre}
+                            </span>
+                        </div>
+
+                        <!-- カードコンテンツ -->
+                        <div class="p-5 sm:p-6 flex-1 flex flex-col">
+                            <p class="text-xs font-bold text-pear mb-1 line-clamp-1">${item.catch}</p>
+                            <h3 class="font-maru font-bold text-lg sm:text-xl text-charcoal group-hover:text-pear transition-colors mb-2.5">
+                                ${item.name}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-charcoal-light leading-relaxed line-clamp-2 mb-4">
+                                ${item.description}
+                            </p>
+
+                            <!-- おすすめメニューハイライト -->
+                            <div class="bg-ivory rounded-xl p-3 mb-4 border border-stone-100">
+                                <span class="text-[10px] font-bold text-stone-400 uppercase block mb-0.5">イチオシメニュー</span>
+                                <p class="text-xs font-bold text-charcoal line-clamp-1">
+                                    <i class="fa-solid fa-utensils text-pear mr-1.5"></i>${item.menus[0]}
+                                </p>
+                            </div>
+
+                            <!-- メタ情報（予算・アクセス） -->
+                            <div class="mt-auto pt-3 border-t border-stone-100 space-y-1.5 text-xs text-charcoal-light">
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-yen-sign w-4 text-center text-pear"></i>
+                                    <span class="font-medium text-charcoal">${item.budget}</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <i class="fa-solid fa-train w-4 text-center text-edogawa mt-0.5"></i>
+                                    <span class="line-clamp-1">${item.access}</span>
+                                </div>
+                            </div>
+
+                            <!-- 詳細ボタン -->
+                            <div class="mt-4 pt-2 flex items-center justify-between text-xs font-bold text-charcoal group-hover:text-pear transition-colors">
+                                <span>店舗詳細・営業時間を見る</span>
+                                <span class="w-7 h-7 rounded-full bg-ivory group-hover:bg-amber-50 flex items-center justify-center">
+                                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // お気に入り（行きたいリスト）切り替え
+        function toggleFavorite(id, btnElement = null) {
+            const index = state.favorites.indexOf(id);
+            const shop = gourmetData.find(item => item.id === id);
+
+            if (index === -1) {
+                state.favorites.push(id);
+                showToast(`「${shop.name}」を行きたいリストに保存しました`, 'fa-heart text-rose-400');
+            } else {
+                state.favorites.splice(index, 1);
+                showToast(`「${shop.name}」をリストから解除しました`, 'fa-circle-info text-amber-300');
+            }
+
+            if (btnElement) {
+                const icon = btnElement.querySelector('i');
+                icon.classList.add('heart-pop');
+                setTimeout(() => icon.classList.remove('heart-pop'), 350);
+            }
+
+            localStorage.setItem('ichikawa_gourmet_favs', JSON.stringify(state.favorites));
+            renderGourmetCards();
+            updateWishlistUI();
+
+            if (state.currentModalId === id) {
+                updateModalFavoriteButton(id);
+            }
+        }
+
+        function toggleFavoriteFromModal() {
+            if (state.currentModalId) {
+                toggleFavorite(state.currentModalId);
+            }
+        }
+
+        // お気に入りUI更新
+        function updateWishlistUI() {
+            const badge = document.getElementById('wishlist-badge');
+            const container = document.getElementById('wishlist-items-container');
+
+            badge.textContent = state.favorites.length;
+
+            if (state.favorites.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 px-4">
+                        <div class="w-14 h-14 rounded-full bg-white text-stone-300 flex items-center justify-center mx-auto mb-3 text-xl border border-stone-200">
+                            <i class="fa-regular fa-heart"></i>
+                        </div>
+                        <p class="font-maru font-bold text-sm text-charcoal mb-1">まだ保存されたお店がありません</p>
+                        <p class="text-xs text-charcoal-light leading-relaxed">気になるグルメカードの右上のハートボタンを押すと、ここに行きたいお店をまとめられます。</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = state.favorites.map(id => {
+                const shop = gourmetData.find(item => item.id === id);
+                if (!shop) return '';
+                const visual = getVisualHeaderHTML(shop.visualType);
+
+                return `
+                    <div class="bg-white rounded-2xl p-3.5 border border-stone-200 shadow-2xs flex items-center gap-3.5">
+                        <div onclick="toggleWishlistDrawer(false); openDetailModal('${shop.id}')" class="w-14 h-14 rounded-xl ${visual.bgClass} shrink-0 flex items-center justify-center p-2 cursor-pointer">
+                            <div class="scale-75">${visual.svgHTML}</div>
+                        </div>
+                        <div onclick="toggleWishlistDrawer(false); openDetailModal('${shop.id}')" class="flex-1 min-w-0 cursor-pointer">
+                            <span class="text-[10px] font-bold text-pear block">${shop.area} / ${shop.genre}</span>
+                            <h4 class="font-maru font-bold text-sm text-charcoal truncate hover:text-pear">${shop.name}</h4>
+                            <p class="text-[11px] text-charcoal-light truncate">${shop.menus[0]}</p>
+                        </div>
+                        <button onclick="toggleFavorite('${shop.id}')" title="削除" class="w-8 h-8 rounded-lg hover:bg-rose-50 text-stone-400 hover:text-rose-500 flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 詳細モーダル表示
+        function openDetailModal(id) {
+            const shop = gourmetData.find(item => item.id === id);
+            if (!shop) return;
+
+            state.currentModalId = id;
+            const visual = getVisualHeaderHTML(shop.visualType);
+
+            const headerEl = document.getElementById('modal-visual-header');
+            headerEl.className = `relative h-48 sm:h-56 flex items-center justify-center p-6 ${visual.bgClass}`;
+            document.getElementById('modal-svg-container').innerHTML = visual.svgHTML;
+
+            document.getElementById('modal-area-badge').innerHTML = `<i class="fa-solid fa-location-dot text-pear mr-1"></i>${shop.area}`;
+            document.getElementById('modal-genre-badge').textContent = shop.genre;
+            document.getElementById('modal-catch').textContent = shop.catch;
+            document.getElementById('modal-title').textContent = shop.name;
+            document.getElementById('modal-description').textContent = shop.description;
+            document.getElementById('modal-budget').textContent = shop.budget;
+            document.getElementById('modal-hours').textContent = shop.hours;
+            document.getElementById('modal-holiday').textContent = shop.holiday;
+            document.getElementById('modal-access').textContent = shop.access;
+            document.getElementById('modal-address').textContent = shop.address;
+
+            // おすすめメニューリスト
+            document.getElementById('modal-menus').innerHTML = shop.menus.map(menu => `
+                <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-check text-pear mt-1 text-xs"></i>
+                    <span class="font-medium">${menu}</span>
+                </li>
+            `).join('');
+
+            // Googleマップ検索URL
+            const mapQuery = encodeURIComponent(`${shop.name} ${shop.address}`);
+            document.getElementById('modal-map-link').href = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+
+            updateModalFavoriteButton(id);
+
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function updateModalFavoriteButton(id) {
+            const isFav = state.favorites.includes(id);
+            const btn = document.getElementById('modal-fav-btn');
+            const icon = document.getElementById('modal-fav-icon');
+            const text = document.getElementById('modal-fav-text');
+
+            if (isFav) {
+                btn.className = 'shrink-0 flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 font-bold text-sm transition-all';
+                icon.className = 'fa-solid fa-heart text-rose-500';
+                text.textContent = '保存済み';
+            } else {
+                btn.className = 'shrink-0 flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white hover:bg-stone-50 border border-stone-200 text-charcoal font-bold text-sm transition-all';
+                icon.className = 'fa-regular fa-heart text-stone-400';
+                text.textContent = '行きたい保存';
+            }
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            state.currentModalId = null;
+            document.body.style.overflow = '';
+        }
+
+        // お気に入りドロワー開閉
+        function toggleWishlistDrawer(open) {
+            const drawer = document.getElementById('wishlist-drawer');
+            if (open) {
+                updateWishlistUI();
+                drawer.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                drawer.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // クリップボードコピー（document.execCommand使用）
+        function copyWishlistText() {
+            if (state.favorites.length === 0 && !state.memo.trim()) {
+                showToast('コピーするリストやメモがありません', 'fa-circle-exclamation text-amber-300');
+                return;
+            }
+
+            let lines = ['【市川グルメガイド - 行きたいリスト】'];
+            if (state.memo.trim()) {
+                lines.push(`\n■ 食べ歩きメモ:\n${state.memo.trim()}`);
+            }
+            if (state.favorites.length > 0) {
+                lines.push('\n■ 保存したお店:');
+                state.favorites.forEach((id, idx) => {
+                    const shop = gourmetData.find(item => item.id === id);
+                    if (shop) {
+                        lines.push(`${idx + 1}. ${shop.name}（${shop.area} / ${shop.genre}）\n   住所: ${shop.address}`);
+                    }
+                });
+            }
+
+            const textarea = document.createElement('textarea');
+            textarea.value = lines.join('\n');
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('行きたいリストをクリップボードにコピーしました！', 'fa-check-circle text-pear');
+            } catch (err) {
+                showToast('コピーに失敗しました', 'fa-circle-xmark text-rose-400');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // トースト通知表示
+        let toastTimer = null;
+        function showToast(message, iconClass = 'fa-check-circle text-pear') {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            const iconEl = document.getElementById('toast-icon');
+
+            msgEl.textContent = message;
+            iconEl.className = `fa-solid ${iconClass}`;
+
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
